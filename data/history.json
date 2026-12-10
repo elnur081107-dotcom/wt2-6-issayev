@@ -1,0 +1,41 @@
+[
+  {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "note": "Seed record by Elnur Issayev (Student ID: 254849)",
+    "input": {
+      "distance": 215,
+      "consumption": 8.5,
+      "fuelPrice": 250,
+      "passengers": 3,
+      "tollCosts": 500
+    },
+    "result": {
+      "fuelNeeded": 18.28,
+      "totalCost": 5068.75,
+      "costPerPassenger": 1689.58,
+      "roundTripCost": 10137.5,
+      "category": "budget",
+      "categoryLabel": "Budget trip"
+    },
+    "createdAt": "2026-09-12T10:00:00.000Z"
+  },
+  {
+    "id": "f1efa412-ec74-4dd9-ae5d-f818e480130c",
+    "input": {
+      "distance": 200,
+      "consumption": 8,
+      "fuelPrice": 250,
+      "passengers": 2,
+      "tollCosts": 1000
+    },
+    "result": {
+      "fuelNeeded": 16,
+      "totalCost": 5000,
+      "costPerPassenger": 2500,
+      "roundTripCost": 10000,
+      "category": "budget",
+      "categoryLabel": "Budget trip"
+    },
+    "createdAt": "2026-12-10T11:50:09.647Z"
+  }
+]
