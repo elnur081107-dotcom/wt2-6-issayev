@@ -37,5 +37,43 @@
       "categoryLabel": "Budget trip"
     },
     "createdAt": "2026-12-10T11:50:09.647Z"
+  },
+  {
+    "id": "e9e98e21-51e7-4038-a98e-03a726b7b733",
+    "input": {
+      "distance": 300,
+      "consumption": 8,
+      "fuelPrice": 300,
+      "passengers": 2,
+      "tollCosts": 1000
+    },
+    "result": {
+      "fuelNeeded": 24,
+      "totalCost": 8200,
+      "costPerPassenger": 4100,
+      "roundTripCost": 16400,
+      "category": "budget",
+      "categoryLabel": "Budget trip"
+    },
+    "createdAt": "2026-12-10T12:25:59.171Z"
+  },
+  {
+    "id": "5de00e3d-4b16-4060-ad28-141daed195bb",
+    "input": {
+      "distance": 250,
+      "consumption": 8.5,
+      "fuelPrice": 250,
+      "passengers": 2,
+      "tollCosts": 1000
+    },
+    "result": {
+      "fuelNeeded": 21.25,
+      "totalCost": 6312.5,
+      "costPerPassenger": 3156.25,
+      "roundTripCost": 12625,
+      "category": "budget",
+      "categoryLabel": "Budget trip"
+    },
+    "createdAt": "2026-12-10T12:27:06.705Z"
   }
 ]
