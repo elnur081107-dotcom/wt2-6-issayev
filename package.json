@@ -1,0 +1,16 @@
+{
+  "name": "wt2-6-issayev",
+  "version": "1.0.0",
+  "description": "Travel Planner road-trip cost service (Variant 6, A1)",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "elnur",
+  "license": "ISC",
+  "dependencies": {}
+}
