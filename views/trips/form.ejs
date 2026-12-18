@@ -1,0 +1,84 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h1><%= title %></h1>
+  <% if (errors && errors.form) { %>
+    <div class="alert alert-error"><%= errors.form %></div>
+  <% } %>
+  <form method="POST" action="<%= action %>" class="form-grid" novalidate>
+    <label class="full-row">
+      Title *
+      <input type="text" name="title" required minlength="2" maxlength="120" value="<%= trip.title || '' %>">
+      <% if (errors && errors.title) { %><span class="field-error"><%= errors.title %></span><% } %>
+    </label>
+
+    <label>
+      Origin *
+      <input type="text" name="origin" required minlength="2" maxlength="80" value="<%= trip.origin || '' %>">
+      <% if (errors && errors.origin) { %><span class="field-error"><%= errors.origin %></span><% } %>
+    </label>
+
+    <label>
+      Destination *
+      <input type="text" name="destination" required minlength="2" maxlength="80" value="<%= trip.destination || '' %>">
+      <% if (errors && errors.destination) { %><span class="field-error"><%= errors.destination %></span><% } %>
+    </label>
+
+    <label>
+      Distance (km) *
+      <input type="number" name="distance" required min="1" max="20000" step="0.1" value="<%= trip.distance !== undefined ? trip.distance : '' %>">
+      <% if (errors && errors.distance) { %><span class="field-error"><%= errors.distance %></span><% } %>
+    </label>
+
+    <label>
+      Consumption (L / 100 km) *
+      <input type="number" name="consumption" required min="1" max="60" step="0.1" value="<%= trip.consumption !== undefined ? trip.consumption : '' %>">
+      <% if (errors && errors.consumption) { %><span class="field-error"><%= errors.consumption %></span><% } %>
+    </label>
+
+    <label>
+      Fuel Price *
+      <input type="number" name="fuelPrice" required min="1" max="5000" step="0.1" value="<%= trip.fuelPrice !== undefined ? trip.fuelPrice : '' %>">
+      <% if (errors && errors.fuelPrice) { %><span class="field-error"><%= errors.fuelPrice %></span><% } %>
+    </label>
+
+    <label>
+      Passengers *
+      <input type="number" name="passengers" required min="1" max="60" step="1" value="<%= trip.passengers !== undefined ? trip.passengers : 2 %>">
+      <% if (errors && errors.passengers) { %><span class="field-error"><%= errors.passengers %></span><% } %>
+    </label>
+
+    <label>
+      Toll Costs
+      <input type="number" name="tollCosts" min="0" max="500000" step="0.1" value="<%= trip.tollCosts !== undefined ? trip.tollCosts : 0 %>">
+      <% if (errors && errors.tollCosts) { %><span class="field-error"><%= errors.tollCosts %></span><% } %>
+    </label>
+
+    <label>
+      Status *
+      <select name="status" required>
+        <option value="planned" <%= trip.status === 'planned' ? 'selected' : '' %>>planned</option>
+        <option value="completed" <%= trip.status === 'completed' ? 'selected' : '' %>>completed</option>
+        <option value="cancelled" <%= trip.status === 'cancelled' ? 'selected' : '' %>>cancelled</option>
+      </select>
+      <% if (errors && errors.status) { %><span class="field-error"><%= errors.status %></span><% } %>
+    </label>
+
+    <label>
+      Trip Date
+      <input type="date" name="tripDate" value="<%= trip.tripDate || '' %>">
+      <% if (errors && errors.tripDate) { %><span class="field-error"><%= errors.tripDate %></span><% } %>
+    </label>
+
+    <label class="full-row">
+      Notes
+      <textarea name="notes" rows="3" maxlength="500"><%= trip.notes || '' %></textarea>
+      <% if (errors && errors.notes) { %><span class="field-error"><%= errors.notes %></span><% } %>
+    </label>
+
+    <div class="full-row actions">
+      <button class="btn btn-primary" type="submit"><%= submitLabel %></button>
+      <a class="btn" href="/trips">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

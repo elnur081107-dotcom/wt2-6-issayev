@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Road-Trip Cost &amp; Trips Manager</h1>
+  <p>Plan, store, search, filter, and calculate fuel and toll expenses for road trips across Kazakhstan using Express 5 and EJS.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="/trips">Browse Trips</a>
+    <a class="btn" href="/trips/new">Create Trip</a>
+    <a class="btn" href="/calculator">Open Calculator</a>
+  </div>
+</section>
+<section class="grid">
+  <article class="card">
+    <h2>Trips CRUD</h2>
+    <p>Create, view, edit, and delete road trips with server-side validation and unique title enforcement.</p>
+  </article>
+  <article class="card">
+    <h2>Search &amp; Filters</h2>
+    <p>Case-insensitive search, status filtering, sorting by allowed fields, and pagination.</p>
+  </article>
+  <article class="card">
+    <h2>A1 Calculator</h2>
+    <p>The original fuel cost calculator remains available both as a page and via <code>/api/calculate</code>.</p>
+  </article>
+</section>
+<%- include('partials/footer') %>
