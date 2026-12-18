@@ -1,10 +1,3 @@
 # AI Usage Disclosure
 
-The application logic, server implementation, validation, tests, and local verification for Assignment 1 were written and tested independently.
-
-An AI assistant was used only minimally for minor reference support:
-
-* Clarifying individual Git CLI flags and commands.
-* Structuring and formatting markdown documentation.
-
-All code, test execution, browser checks, screenshots, and repository changes were authored, reviewed, and run locally.
+I used Gemini to help scaffold the Express 5 MVC folder structure, EJS templates, custom validation middleware, and documentation drafts for Assignment 2. All code was reviewed, tested locally, and adapted to my repository (`wt2-6-issayev`).
