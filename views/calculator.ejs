@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<section class="card">
+  <h1>Road-Trip Cost Calculator</h1>
+  <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+  <% } %>
+  <form method="GET" action="/calculator" class="form-grid">
+    <label>
+      Distance (km)
+      <input type="number" name="distance" step="0.1" min="1" required value="<%= values.distance %>">
+    </label>
+    <label>
+      Consumption (L / 100 km)
+      <input type="number" name="consumption" step="0.1" min="1" required value="<%= values.consumption %>">
+    </label>
+    <label>
+      Fuel price (per liter)
+      <input type="number" name="fuelPrice" step="0.1" min="1" required value="<%= values.fuelPrice %>">
+    </label>
+    <label>
+      Passengers
+      <input type="number" name="passengers" step="1" min="1" required value="<%= values.passengers %>">
+    </label>
+    <label>
+      Toll costs
+      <input type="number" name="tollCosts" step="0.1" min="0" value="<%= values.tollCosts %>">
+    </label>
+    <div class="full-row">
+      <button class="btn btn-primary" type="submit">Calculate</button>
+    </div>
+  </form>
+
+  <% if (result) { %>
+    <div class="result-box">
+      <h2>Result</h2>
+      <p>Fuel needed: <strong><%= result.fuelLiters %> L</strong></p>
+      <p>Fuel cost: <strong><%= result.fuelCost %></strong></p>
+      <p>Total cost: <strong><%= result.totalCost %></strong></p>
+      <p>Cost per passenger: <strong><%= result.costPerPassenger %></strong></p>
+    </div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

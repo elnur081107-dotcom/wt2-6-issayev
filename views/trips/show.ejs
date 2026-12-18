@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1><%= trip.title %></h1>
+  <div class="actions">
+    <a class="btn" href="/trips">Back to List</a>
+    <a class="btn btn-primary" href="/trips/<%= trip.id %>/edit">Edit</a>
+    <form method="POST" action="/trips/<%= trip.id %>/delete" class="inline-form" data-confirm="Delete this trip permanently?">
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </form>
+  </div>
+</div>
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<section class="card">
+  <dl class="details">
+    <dt>Origin</dt><dd><%= trip.origin %></dd>
+    <dt>Destination</dt><dd><%= trip.destination %></dd>
+    <dt>Status</dt><dd><span class="badge badge-<%= trip.status %>"><%= trip.status %></span></dd>
+    <dt>Trip Date</dt><dd><%= trip.tripDate %></dd>
+    <dt>Distance</dt><dd><%= trip.distance %> km</dd>
+    <dt>Fuel Consumption</dt><dd><%= trip.consumption %> L / 100 km</dd>
+    <dt>Fuel Price</dt><dd><%= trip.fuelPrice %></dd>
+    <dt>Passengers</dt><dd><%= trip.passengers %></dd>
+    <dt>Toll Costs</dt><dd><%= trip.tollCosts %></dd>
+    <dt>Fuel Needed</dt><dd><%= trip.fuelLiters %> L</dd>
+    <dt>Fuel Cost</dt><dd><%= trip.fuelCost %></dd>
+    <dt>Total Cost</dt><dd><strong><%= trip.totalCost %></strong></dd>
+    <dt>Cost per Passenger</dt><dd><strong><%= trip.costPerPassenger %></strong></dd>
+    <dt>Notes</dt><dd><%= trip.notes || '—' %></dd>
+    <dt>ID</dt><dd><code><%= trip.id %></code></dd>
+    <dt>Created</dt><dd><%= trip.createdAt %></dd>
+    <dt>Updated</dt><dd><%= trip.updatedAt %></dd>
+  </dl>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,89 @@
+<%- include('../partials/header') %>
+<div class="page-head">
+  <h1>Trips (<%= total %>)</h1>
+  <a class="btn btn-primary" href="/trips/new">+ New Trip</a>
+</div>
+
+<% if (message) { %>
+  <div class="alert alert-success"><%= message %></div>
+<% } %>
+
+<form method="GET" action="/trips" class="filter-bar">
+  <label>
+    Search
+    <input type="text" name="q" placeholder="Title, city, notes..." value="<%= filters.q %>">
+  </label>
+  <label>
+    Status
+    <select name="status">
+      <option value="">All</option>
+      <% statuses.forEach((st) => { %>
+        <option value="<%= st %>" <%= filters.status === st ? 'selected' : '' %>><%= st %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>
+    Sort by
+    <select name="sort">
+      <option value="createdAt" <%= filters.sort === 'createdAt' ? 'selected' : '' %>>Created date</option>
+      <option value="distance" <%= filters.sort === 'distance' ? 'selected' : '' %>>Distance</option>
+      <option value="totalCost" <%= filters.sort === 'totalCost' ? 'selected' : '' %>>Total cost</option>
+      <option value="title" <%= filters.sort === 'title' ? 'selected' : '' %>>Title</option>
+    </select>
+  </label>
+  <label>
+    Order
+    <select name="order">
+      <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+      <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+    </select>
+  </label>
+  <button class="btn btn-primary" type="submit">Apply</button>
+  <a class="btn" href="/trips">Reset</a>
+</form>
+
+<% if (trips.length === 0) { %>
+  <div class="card"><p>No trips found matching your criteria.</p></div>
+<% } else { %>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Route</th>
+          <th>Distance</th>
+          <th>Total Cost</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% trips.forEach((trip) => { %>
+          <tr>
+            <td><a href="/trips/<%= trip.id %>"><%= trip.title %></a></td>
+            <td><%= trip.origin %> &rarr; <%= trip.destination %></td>
+            <td><%= trip.distance %> km</td>
+            <td><%= trip.totalCost %></td>
+            <td><span class="badge badge-<%= trip.status %>"><%= trip.status %></span></td>
+            <td class="row-actions">
+              <a href="/trips/<%= trip.id %>/edit">Edit</a>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<% if (totalPages > 1) { %>
+  <nav class="pagination">
+    <% if (filters.page > 1) { %>
+      <a class="btn" href="/trips?q=<%= encodeURIComponent(filters.q) %>&status=<%= encodeURIComponent(filters.status) %>&sort=<%= filters.sort %>&order=<%= filters.order %>&page=<%= filters.page - 1 %>&limit=<%= filters.limit %>">&laquo; Previous</a>
+    <% } %>
+    <span>Page <%= filters.page %> of <%= totalPages %></span>
+    <% if (filters.page < totalPages) { %>
+      <a class="btn" href="/trips?q=<%= encodeURIComponent(filters.q) %>&status=<%= encodeURIComponent(filters.status) %>&sort=<%= filters.sort %>&order=<%= filters.order %>&page=<%= filters.page + 1 %>&limit=<%= filters.limit %>">Next &raquo;</a>
+    <% } %>
+  </nav>
+<% } %>
+<%- include('../partials/footer') %>
